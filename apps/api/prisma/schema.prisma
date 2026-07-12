@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id        String    @id @default(uuid())
+  name      String
+  phone     String    @unique
+  grade     String
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+}
+
+model Booking {
+  id          String        @id @default(uuid())
+  student     Student       @relation(fields: [studentId], references: [id])
+  studentId   String
+  sessionType SessionType
+  date        DateTime
+  timeSlot    String
+  status      BookingStatus @default(PENDING)
+  createdAt   DateTime      @default(now())
+}
+
+enum SessionType {
+  TRIAL
+  SINGLE
+  MONTHLY
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+}
+
+enum Role {
+  ADMIN
+  STUDENT
+}
