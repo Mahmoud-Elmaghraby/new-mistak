@@ -2,11 +2,11 @@ import {
   IsString,
   IsNotEmpty,
   IsEnum,
-  IsDateString,
   Matches,
   MinLength,
+  ValidateIf,
 } from 'class-validator';
-import { SessionType } from '../../generated/prisma/enums';
+import { SessionType, SessionMode } from '../../generated/prisma/enums';
 
 export class CreateBookingDto {
   @IsString()
@@ -26,10 +26,11 @@ export class CreateBookingDto {
   @IsEnum(SessionType)
   sessionType: SessionType;
 
-  @IsDateString()
-  date: string;
+  @IsEnum(SessionMode)
+  preferredMode: SessionMode;
 
+  @ValidateIf((o) => o.sessionType === 'MONTHLY')
   @IsString()
   @IsNotEmpty()
-  timeSlot: string;
+  groupId?: string;
 }

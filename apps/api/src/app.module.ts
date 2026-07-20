@@ -5,9 +5,13 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { BookingModule } from './booking/booking.module';
+import { AuthModule } from './auth/auth.module';
+import { GradeLevelModule } from './grade-level/grade-level.module';
+import { GroupModule } from './group/group.module';
 
 @Module({
   imports: [
+    AuthModule,
     ThrottlerModule.forRoot({
       throttlers: [
         {
@@ -18,6 +22,8 @@ import { BookingModule } from './booking/booking.module';
     }),
     PrismaModule,
     BookingModule,
+    GradeLevelModule,
+    GroupModule,
   ],
   controllers: [AppController],
   providers: [

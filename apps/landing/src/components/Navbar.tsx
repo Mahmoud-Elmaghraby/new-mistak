@@ -21,6 +21,7 @@ export default function Navbar() {
         </a>
 
         <nav className="hidden md:flex items-center gap-8 text-sm text-gray-200">
+          <a href="#instructor" className="hover:text-amber transition-colors">عن المدرب</a>
           <a href="#about" className="hover:text-amber transition-colors">ليه إحنا</a>
           <a href="#path" className="hover:text-amber transition-colors">المسار التعليمي</a>
         </nav>
@@ -54,6 +55,7 @@ export default function Navbar() {
 
       {menuOpen && (
         <nav className="md:hidden border-t border-navy-700 px-6 py-4 flex flex-col gap-4 text-sm text-gray-200 bg-navy-950">
+          <a href="#instructor" onClick={() => setMenuOpen(false)} className="hover:text-amber transition-colors">عن المدرب</a>
           <a href="#about" onClick={() => setMenuOpen(false)} className="hover:text-amber transition-colors">ليه إحنا</a>
           <a href="#path" onClick={() => setMenuOpen(false)} className="hover:text-amber transition-colors">المسار التعليمي</a>
         </nav>

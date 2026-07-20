@@ -1,9 +1,11 @@
-import { PartialType } from '@nestjs/mapped-types';
 import { IsEnum, IsOptional } from 'class-validator';
-import { CreateBookingDto } from './create-booking.dto';
-import { BookingStatus } from '../../generated/prisma/enums';
+import { SessionType, BookingStatus } from '../../generated/prisma/enums';
 
-export class UpdateBookingDto extends PartialType(CreateBookingDto) {
+export class UpdateBookingDto {
+  @IsOptional()
+  @IsEnum(SessionType)
+  sessionType?: SessionType;
+
   @IsOptional()
   @IsEnum(BookingStatus)
   status?: BookingStatus;

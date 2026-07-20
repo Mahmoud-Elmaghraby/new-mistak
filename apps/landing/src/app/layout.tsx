@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Tajawal, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import Navbar from "@/components/Navbar";
 
 const tajawal = Tajawal({
   subsets: ["arabic", "latin"],
@@ -18,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "New Mistak — طريقك الأسهل لتعلم البرمجة",
-  description: "منصة تعليم برمجة تفاعلية للطلاب. احجز حصتك الأولى دلوقتي.",
+  description: "منصة تعليم برمجة تفاعلية لطلاب الثانوية العامة والبكالوريا المصرية. احجز حصتك الأولى دلوقتي.",
 };
 
 export default function RootLayout({
@@ -31,9 +29,7 @@ export default function RootLayout({
       <body
         className={`${tajawal.variable} ${jetbrainsMono.variable} antialiased`}
       >
-        <Navbar />
         {children}
-        <WhatsAppButton />
       </body>
     </html>
   );

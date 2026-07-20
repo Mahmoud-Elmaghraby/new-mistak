@@ -20,27 +20,40 @@ model Student {
   createdAt DateTime  @default(now())
 }
 
+model GradeLevel {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  groups    Group[]
+  createdAt DateTime @default(now())
+}
+
+model Group {
+  id           String      @id @default(uuid())
+  name         String
+  days         DayOfWeek[]
+  startTime    String
+  endTime      String
+  mode         SessionMode
+  gradeLevel   GradeLevel  @relation(fields: [gradeLevelId], references: [id])
+  gradeLevelId String
+  capacity     Int         @default(10)
+  isActive     Boolean     @default(true)
+  bookings     Booking[]
+  createdAt    DateTime    @default(now())
+}
+
 model Booking {
-  id          String        @id @default(uuid())
-  student     Student       @relation(fields: [studentId], references: [id])
-  studentId   String
-  sessionType SessionType
-  date        DateTime
-  timeSlot    String
-  status      BookingStatus @default(PENDING)
-  createdAt   DateTime      @default(now())
-}
-
-enum SessionType {
-  TRIAL
-  SINGLE
-  MONTHLY
-}
-
-enum BookingStatus {
-  PENDING
-  CONFIRMED
-  CANCELLED
+  id            String        @id @default(uuid())
+  student       Student       @relation(fields: [studentId], references: [id])
+  studentId     String
+  group         Group?        @relation(fields: [groupId], references: [id])
+  groupId       String?
+  sessionType   SessionType
+  preferredMode SessionMode?
+  status        BookingStatus @default(PENDING)
+  createdAt     DateTime      @default(now())
 }
 
 model User {
@@ -55,4 +68,31 @@ model User {
 enum Role {
   ADMIN
   STUDENT
+}
+
+enum DayOfWeek {
+  SATURDAY
+  SUNDAY
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+}
+
+enum SessionMode {
+  ONLINE
+  OFFLINE
+}
+
+enum SessionType {
+  TRIAL
+  PRIVATE
+  MONTHLY
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
 }
