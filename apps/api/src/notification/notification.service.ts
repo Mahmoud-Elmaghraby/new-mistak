@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import * as nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 import axios from 'axios';
 
 export interface BookingNotificationPayload {
@@ -12,17 +12,7 @@ export interface BookingNotificationPayload {
 @Injectable()
 export class NotificationService {
   private readonly logger = new Logger(NotificationService.name);
-  private readonly mailer: nodemailer.Transporter;
-
-  constructor() {
-    this.mailer = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_APP_PASSWORD,
-      },
-    });
-  }
+  private readonly resend = new Resend(process.env.RESEND_API_KEY);
 
   async notifyNewBooking(payload: BookingNotificationPayload): Promise<void> {
     const modeLabel = payload.preferredMode === 'ONLINE' ? 'أونلاين 🖥' : 'حضوري 📍';
@@ -67,16 +57,15 @@ export class NotificationService {
     modeLabel: string,
   ): Promise<void> {
     const to = process.env.NOTIFY_EMAIL;
-    const from = process.env.GMAIL_USER;
 
-    if (!to || !from) {
-      this.logger.warn('Email notification skipped — GMAIL_USER or NOTIFY_EMAIL missing');
+    if (!to) {
+      this.logger.warn('Email notification skipped — NOTIFY_EMAIL missing');
       return;
     }
 
     try {
-      await this.mailer.sendMail({
-        from: `"New Mistak 📚" <${from}>`,
+      await this.resend.emails.send({
+        from: 'New Mistak <onboarding@resend.dev>',
         to,
         subject: `📚 حجز جديد — ${payload.studentName}`,
         html: `
