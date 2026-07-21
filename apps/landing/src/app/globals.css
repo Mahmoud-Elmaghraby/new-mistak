@@ -1,23 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-navy-950: #0a0e27;
-  --color-navy-900: #10163a;
-  --color-navy-800: #161d4a;
-  --color-navy-700: #1e2659;
+  --color-navy-950: #05070f;
+  --color-navy-900: #0a0e1c;
+  --color-navy-800: #10151f;
+  --color-navy-700: #ffffff20;
 
   --color-amber: #f5a623;
+  --color-amber-light: #ffc061;
   --color-amber-dark: #d9821e;
 
-  --color-lavender: #7b87b8;
-  --color-lavender-light: #a3addc;
+  --color-lavender: #8b93ea;
+  --color-lavender-light: #6673b3;
 
-  --color-gray-200: #c7cee8;
-  --color-gray-400: #8b94be;
+  --color-gray-200: #cfd4ef;
+  --color-gray-400: #9aa2c9;
+  --color-gray-500: #7a86ad;
+  --color-gray-600: #565f85;
+  --color-body: #b7bede;
+  --color-text: #eef0fb;
 
   --color-red-dot: #ff5f57;
   --color-yellow-dot: #ffbd2e;
   --color-green-dot: #28c93f;
+  --color-whatsapp: #25d366;
 
   --font-arabic: var(--font-tajawal);
   --font-mono: var(--font-jetbrains);
@@ -25,24 +31,55 @@
 
 body {
   background-color: var(--color-navy-950);
-  color: #ffffff;
+  color: var(--color-text);
   font-family: var(--font-arabic), sans-serif;
 }
+
+a { transition: color 0.2s; }
+
+::selection { background: #f5a62333; }
+
+input::placeholder { color: var(--color-gray-500); }
+
+.navlink { position: relative; }
+.navlink::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  right: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-amber);
+  transition: width 0.25s;
+}
+.navlink:hover::after { width: 100%; }
+
+.dot-grid {
+  background-image: radial-gradient(#ffffff14 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 70% 30%, black, transparent);
+  mask-image: radial-gradient(ellipse 60% 50% at 70% 30%, black, transparent);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+.animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.9; }
+}
+.animate-pulse-glow { animation: pulse-glow 5s ease-in-out infinite; }
 
 @keyframes typewriter {
   from { width: 0; }
   to { width: 100%; }
 }
-
 @keyframes blink-caret {
   50% { border-color: transparent; }
 }
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 .typewriter {
   display: inline-block;
   overflow: hidden;
@@ -54,19 +91,18 @@ body {
     blink-caret 0.75s step-end infinite;
 }
 
-.animate-fade-up {
-  animation: fade-up 0.8s ease-out forwards;
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
+.animate-fade-up { animation: fade-up 0.8s ease-out forwards; }
 
 .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s ease-out, transform 0.7s ease-out;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
   .typewriter, .animate-fade-up, .reveal {
@@ -76,19 +112,11 @@ body {
     transform: none !important;
     width: auto !important;
   }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-float {
-    animation: none !important;
+  /* Keep hero animations always running */
+  .animate-float-slow {
+    animation: float-slow 7s ease-in-out infinite !important;
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 5s ease-in-out infinite !important;
   }
 }

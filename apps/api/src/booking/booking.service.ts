@@ -3,10 +3,14 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
 import { UpdateBookingDto } from './dto/update-booking.dto';
 import { SessionType, BookingStatus } from '../generated/prisma/enums';
+import { NotificationService } from '../notification/notification.service';
 
 @Injectable()
 export class BookingService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notification: NotificationService,
+  ) {}
 
   async create(dto: CreateBookingDto) {
     if (dto.sessionType === SessionType.MONTHLY) {
@@ -43,7 +47,7 @@ export class BookingService {
         create: { name: dto.studentName, phone: dto.studentPhone, grade: dto.grade },
       });
 
-      return tx.booking.create({
+      const booking = await tx.booking.create({
         data: {
           studentId: student.id,
           groupId: dto.groupId,
@@ -52,6 +56,16 @@ export class BookingService {
         },
         include: { student: true, group: true },
       });
+
+      // Fire-and-forget notification
+      this.notification.notifyNewBooking({
+        studentName: dto.studentName,
+        studentPhone: dto.studentPhone,
+        grade: dto.grade,
+        preferredMode: dto.preferredMode,
+      }).catch(() => {});
+
+      return booking;
     });
   }
 
@@ -62,7 +76,7 @@ export class BookingService {
       create: { name: dto.studentName, phone: dto.studentPhone, grade: dto.grade },
     });
 
-    return this.prisma.booking.create({
+    const booking = await this.prisma.booking.create({
       data: {
         studentId: student.id,
         sessionType: dto.sessionType,
@@ -70,6 +84,16 @@ export class BookingService {
       },
       include: { student: true, group: true },
     });
+
+    // Fire-and-forget notification
+    this.notification.notifyNewBooking({
+      studentName: dto.studentName,
+      studentPhone: dto.studentPhone,
+      grade: dto.grade,
+      preferredMode: dto.preferredMode,
+    }).catch(() => {});
+
+    return booking;
   }
 
   findAll() {
